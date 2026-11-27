@@ -24,29 +24,30 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{min-height:100%}
+html,body{height:100%}
 body{margin:0;background:var(--sky1);color:var(--cream);font-family:var(--body);overflow-x:hidden}
-.scene{position:relative;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden;
+/* --u scales everything with the smaller of width and height, so the whole page fits one screen */
+.scene{--u:min(1vw,1.3vh);position:relative;height:100dvh;min-height:480px;display:flex;flex-direction:column;overflow:hidden;
   background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 38%,var(--sky3) 66%,var(--sky4) 88%,var(--sun) 100%);
   margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
 /* stars */
-.stars{position:absolute;inset:0 0 45% 0;pointer-events:none}
+.stars{position:absolute;inset:0 0 40% 0;pointer-events:none}
 .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--cream);opacity:.5;animation:tw 4s ease-in-out infinite}
 @keyframes tw{50%{opacity:.12}}
 
-.content{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;
-  padding-block:clamp(40px,9vh,96px) 0;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.content{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding-block:3vh 0;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 
 /* logo lockup */
-.lockup{display:flex;align-items:center;gap:clamp(10px,2vw,20px)}
-.mark{width:clamp(72px,11vw,128px);height:auto;animation:float 6s ease-in-out infinite}
+.lockup{display:flex;align-items:center;gap:clamp(8px,1.6vw,18px)}
+.mark{width:clamp(48px,calc(var(--u)*9),116px);height:auto;animation:float 6s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-6px)}}
 .wing{transform-box:fill-box}
 .wing.up{transform-origin:0% 100%;animation:flapUp 1.6s ease-in-out infinite}
 .wing.dn{transform-origin:0% 0%;animation:flapDn 1.6s ease-in-out infinite}
 @keyframes flapUp{50%{transform:scaleY(.7) skewX(-6deg)}}
 @keyframes flapDn{50%{transform:scaleY(.7) skewX(6deg)}}
-.word{font-family:var(--mark);font-weight:700;font-size:clamp(58px,11vw,132px);letter-spacing:-.045em;line-height:1;display:flex;align-items:baseline;color:var(--cream)}
+.word{font-family:var(--mark);font-weight:700;font-size:clamp(46px,calc(var(--u)*10),124px);letter-spacing:-.045em;line-height:1;display:flex;align-items:baseline;color:var(--cream)}
 .word i{font-style:normal;display:inline-block;animation:zrise 7s cubic-bezier(.16,1,.3,1) infinite both}
 .word b{display:inline-block;width:.36em;height:.36em;border-radius:50%;background:var(--coral);margin-left:.05em;animation:zdot 7s cubic-bezier(.16,1,.3,1) infinite both}
 .word i:nth-child(1){animation-delay:0s}.word i:nth-child(2){animation-delay:.07s}.word i:nth-child(3){animation-delay:.14s}.word i:nth-child(4){animation-delay:.21s}.word i:nth-child(5){animation-delay:.28s}
@@ -54,30 +55,30 @@ body{margin:0;background:var(--sky1);color:var(--cream);font-family:var(--body);
 @keyframes zrise{0%{transform:translateY(.35em);opacity:0}9%{transform:none;opacity:1}86%{transform:none;opacity:1}96%,100%{transform:translateY(-.15em);opacity:0}}
 @keyframes zdot{0%{transform:translateY(-1.4em);opacity:0}6%{opacity:1}11%{transform:translateY(.08em)}14%{transform:translateY(-.06em)}17%{transform:none}84%{transform:none;opacity:1}94%,100%{transform:scale(.2);opacity:0}}
 
-.soon{margin-top:clamp(28px,5vh,44px);display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;
+.soon{margin-top:clamp(14px,3.6vh,36px);display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;
   border:1.5px solid color-mix(in srgb,var(--sun) 70%,transparent);color:var(--sun2);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
 .soon span{width:8px;height:8px;border-radius:50%;background:var(--sun);animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.6);opacity:.4}}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(30px,4.6vw,54px);line-height:1.12;margin:22px 0 0;max-width:18ch;text-wrap:balance;letter-spacing:-.01em}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(26px,calc(var(--u)*4.4),54px);line-height:1.1;margin:clamp(10px,2.2vh,22px) 0 0;max-width:20ch;text-wrap:balance;letter-spacing:-.01em}
 h1 em{color:var(--sun2)}
-.lead{margin:18px 0 0;max-width:52ch;font-size:clamp(16px,1.6vw,19px);line-height:1.6;color:var(--mute);text-wrap:pretty}
-.contact{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
-.mail{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:var(--sun);color:#2A1B3D;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s cubic-bezier(.16,1,.3,1),background .2s}
+.lead{margin:clamp(8px,1.8vh,18px) 0 0;max-width:54ch;font-size:clamp(15px,calc(var(--u)*1.7),19px);line-height:1.5;color:var(--mute);text-wrap:pretty}
+.contact{margin-top:clamp(14px,3vh,30px);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.mail{display:inline-flex;align-items:center;gap:10px;padding:clamp(11px,1.6vh,14px) 22px;border-radius:999px;background:var(--sun);color:#2A1B3D;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s cubic-bezier(.16,1,.3,1),background .2s}
 .mail:hover{background:var(--sun2)}
 .mail:active{transform:scale(.98)}
-.copy{padding:14px 18px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--cream) 40%,transparent);background:transparent;color:var(--cream);font:500 15px var(--body);cursor:pointer}
+.copy{padding:clamp(11px,1.6vh,14px) 18px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--cream) 40%,transparent);background:transparent;color:var(--cream);font:500 15px var(--body);cursor:pointer}
 .copy:hover{background:color-mix(in srgb,var(--cream) 10%,transparent)}
 :focus-visible{outline:3px solid var(--sun2);outline-offset:3px}
 
 /* horizon */
-.horizon{position:relative;z-index:1;height:clamp(220px,34vh,340px);margin-top:auto}
+.horizon{position:relative;z-index:1;flex:none;height:clamp(110px,22vh,240px)}
 .horizon svg{position:absolute;inset:0;width:100%;height:100%}
 .sunDisc{animation:rise 3s cubic-bezier(.16,1,.3,1) both}
 @keyframes rise{from{transform:translateY(90px)}to{transform:none}}
 .traveller{offset-path:path("M 60 250 C 330 120 760 90 1140 40");offset-rotate:0deg;animation:travel 14s cubic-bezier(.45,.05,.35,1) infinite}
 @keyframes travel{0%{offset-distance:0%;opacity:0}6%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
-footer{position:relative;z-index:2;text-align:center;font-size:14px;color:#2A1B3D;font-weight:500;
-  padding-block:0 calc(18px + env(safe-area-inset-bottom,0px));padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));margin-top:-44px}
+footer{position:relative;z-index:2;text-align:center;font-size:14px;color:#2A1B3D;font-weight:500;position:absolute;left:0;right:0;bottom:0;
+  padding-block:0 calc(12px + env(safe-area-inset-bottom,0px));padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.traveller{offset-distance:55%}}
 </style>
 </head>
@@ -101,7 +102,7 @@ footer{position:relative;z-index:2;text-align:center;font-size:14px;color:#2A1B3
 
     <p class="soon"><span aria-hidden="true"></span>Coming soon</p>
     <h1>Your master's in Germany starts with a <em>yes</em>.</h1>
-    <p class="lead">World-class universities, no tuition fees and a future you build yourself. Zusavo will guide you through every step, from choosing a programme to your first day on campus. We are getting everything ready for you.</p>
+    <p class="lead">World-class universities, no tuition fees and a future you build yourself. Zusavo will guide you through every step, from choosing a programme to your first day on campus.</p>
 
     <div class="contact">
       <a class="mail" href="mailto:admin@zusavo.com">admin@zusavo.com</a>
