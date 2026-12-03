@@ -3,137 +3,186 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Zusavo | Coming soon</title>
-<meta name="description" content="Zusavo: your master's in Germany, step by step. Coming soon.">
+<title>Zusavo | Your master's in Germany, step by step</title>
+<meta name="description" content="Zusavo helps Indian students apply on their own to master's programmes at German universities: find programmes that fit, check requirements, prepare documents and apply, with expert help when you want it.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://zusavo.com/">
 <meta name="theme-color" content="#1E1430">
-<meta property="og:title" content="Zusavo">
-<meta property="og:description" content="Your master's in Germany starts with a yes. Coming soon.">
+<meta property="og:title" content="Zusavo | Your master's in Germany, step by step">
+<meta property="og:description" content="Apply to German universities on your own, with every step mapped out. Expert help when you want it.">
 <meta property="og:url" content="https://zusavo.com/">
 <meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Zusavo","url":"https://zusavo.com/","email":"admin@zusavo.com","description":"An education platform that guides Indian students through applying to master's programmes at German universities on their own."}</script>
 <style>
 @font-face{font-family:"DM Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/dmsans.woff2) format("woff2")}
 @font-face{font-family:"Fraunces";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/fraunces.woff2) format("woff2")}
-@font-face{font-family:"Fraunces";font-style:italic;font-weight:500;font-display:swap;src:url(fonts/fraunces-italic.woff2) format("woff2")}
 @font-face{font-family:"Quicksand";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/quicksand.woff2) format("woff2")}
-/* Layout: one dawn scene. Night sky at the top, the sun rising at the bottom, the stork crossing from India to Germany. Saffron Dawn palette, deliberately one (dark) look. */
+/* Direction: an education guide for Indian students heading to Germany. Character: calm, exact, warm.
+   World: a dawn flight from India to Germany. Moment: the route with its four stops. Signature: the stork on the route.
+   Everything fits one screen; sizes scale with --u = min(1vw, 1.55vh). */
 :root{
-  --sky1:#1E1430; --sky2:#3A2552; --sky3:#7A3E5C; --sky4:#D9734A;
-  --sun:#F2A93B; --sun2:#F7C46E; --cream:#FFF1DC; --mute:#CDBFE0; --coral:#E8483B;
-  --display:"Fraunces", Georgia, serif; --body:"DM Sans", system-ui, sans-serif; --mark:"Quicksand", "DM Sans", sans-serif;
+  --sky1:#1E1430; --sky2:#2C1D45; --sky3:#5A3258; --sky4:#B9604A;
+  --sun:#F2A93B; --sun2:#F7C46E; --cream:#FFF1DC; --mute:#CDBFE0; --faint:#9C8DB4; --coral:#E8483B;
+  --line:color-mix(in srgb,var(--cream) 12%,transparent);
+  --display:"Fraunces",Georgia,serif; --body:"DM Sans",system-ui,sans-serif; --mark:"Quicksand","DM Sans",sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--sky1);color:var(--cream);font-family:var(--body);overflow-x:hidden}
-/* --u scales everything with the smaller of width and height, so the whole page fits one screen */
-.scene{--u:min(1vw,1.3vh);position:relative;height:100dvh;min-height:480px;display:flex;flex-direction:column;overflow:hidden;
-  background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 38%,var(--sky3) 66%,var(--sky4) 88%,var(--sun) 100%);
-  margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
-/* stars */
-.stars{position:absolute;inset:0 0 40% 0;pointer-events:none}
-.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--cream);opacity:.5;animation:tw 4s ease-in-out infinite}
-@keyframes tw{50%{opacity:.12}}
+html,body{height:100%;margin:0}
+body{background:var(--sky1);color:var(--cream);font-family:var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun2);outline-offset:3px;border-radius:8px}
 
-.content{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-  padding-block:3vh 0;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.page{--u:min(1vw,1.55vh);position:relative;height:100dvh;min-height:560px;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;
+  background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 45%,var(--sky3) 78%,var(--sky4) 100%);
+  padding:env(safe-area-inset-top,0) max(16px,env(safe-area-inset-right,0)) env(safe-area-inset-bottom,0) max(16px,env(safe-area-inset-left,0))}
+.stars{position:absolute;inset:0 0 45% 0;pointer-events:none}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--cream);opacity:.45;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.1}}
 
-/* logo lockup */
-.lockup{display:flex;align-items:center;gap:clamp(8px,1.6vw,18px)}
-.mark{width:clamp(48px,calc(var(--u)*9),116px);height:auto;animation:float 6s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-6px)}}
+/* header */
+header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1280px;width:100%;margin:0 auto;padding:clamp(12px,calc(var(--u)*2.2),28px) clamp(0px,2vw,24px) 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:clamp(34px,calc(var(--u)*4),48px);height:auto}
+.logo span{font-family:var(--mark);font-weight:700;font-size:clamp(24px,calc(var(--u)*2.9),34px);letter-spacing:-.045em;line-height:1;display:flex;align-items:baseline}
+.logo b{display:inline-block;width:.34em;height:.34em;border-radius:50%;background:var(--coral);margin-left:.05em}
+.hlink{font-size:15px;color:var(--mute);text-decoration:none;padding:8px 2px}
+.hlink:hover{color:var(--cream)}
+
+/* main */
+main{position:relative;z-index:2;max-width:1280px;width:100%;margin:0 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,calc(var(--u)*5),72px);align-items:center;padding:0 clamp(0px,2vw,24px)}
+.who{margin:0;font-size:clamp(14px,calc(var(--u)*1.45),17px);color:var(--sun2);font-weight:500}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(30px,calc(var(--u)*4.6),62px);line-height:1.06;letter-spacing:-.015em;margin:clamp(8px,calc(var(--u)*1.4),18px) 0 0;max-width:15ch;text-wrap:balance}
+h1 em{font-style:normal;color:var(--sun2)}
+.lead{margin:clamp(10px,calc(var(--u)*1.8),22px) 0 0;max-width:50ch;font-size:clamp(15px,calc(var(--u)*1.6),19px);line-height:1.55;color:var(--mute);text-wrap:pretty}
+.lead strong{color:var(--cream);font-weight:500}
+.actions{margin-top:clamp(16px,calc(var(--u)*2.6),32px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:clamp(11px,calc(var(--u)*1.3),14px) 22px;border-radius:999px;background:var(--sun);color:#2A1B3D;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s cubic-bezier(.16,1,.3,1)}
+.btn:hover{background:var(--sun2)}
+.btn:active{transform:scale(.98)}
+.note{font-size:15px;color:var(--mute)}
+.facts{margin:clamp(18px,calc(var(--u)*3.4),44px) 0 0;padding:0;list-style:none;display:flex;gap:clamp(20px,calc(var(--u)*3.6),48px)}
+.facts li{display:flex;flex-direction:column;gap:2px}
+.facts b{font-family:var(--display);font-weight:500;font-size:clamp(22px,calc(var(--u)*2.8),36px);font-variant-numeric:tabular-nums;color:var(--cream);line-height:1.1}
+.facts span{font-size:clamp(13px,calc(var(--u)*1.25),15px);color:var(--faint)}
+
+/* the route: the one rich moment */
+.route{position:relative;border-radius:20px;background:color-mix(in srgb,var(--sky1) 55%,transparent);border:1px solid var(--line);padding:clamp(18px,calc(var(--u)*2.8),34px) clamp(18px,calc(var(--u)*2.8),34px) clamp(14px,calc(var(--u)*2.2),26px)}
+.route h2{margin:0 0 clamp(10px,calc(var(--u)*1.6),20px);font-size:clamp(14px,calc(var(--u)*1.35),16px);font-weight:500;color:var(--faint)}
+.route h2 span{color:var(--cream)}
+.route h2 .sub{color:var(--faint)}
+.route ol{list-style:none;margin:0;padding:0;position:relative}
+.route ol::before{content:"";position:absolute;left:calc(clamp(30px,calc(var(--u)*3.4),40px)/2 - 1px);top:12px;bottom:12px;border-left:2px dotted color-mix(in srgb,var(--cream) 35%,transparent)}
+.route li{position:relative;display:grid;grid-template-columns:clamp(30px,calc(var(--u)*3.4),40px) 1fr;gap:clamp(12px,calc(var(--u)*1.6),18px);padding:clamp(7px,calc(var(--u)*1.15),13px) 0}
+.stop{position:relative;z-index:1;width:clamp(30px,calc(var(--u)*3.4),40px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--sky2);border:1.5px solid color-mix(in srgb,var(--cream) 40%,transparent);font:500 clamp(13px,calc(var(--u)*1.3),15px)/1 var(--body);color:var(--cream);font-variant-numeric:tabular-nums}
+.route li:last-child .stop{background:var(--coral);border-color:var(--coral)}
+.route h3{margin:0;font-size:clamp(16px,calc(var(--u)*1.65),20px);font-weight:500;line-height:1.3}
+.route p{margin:3px 0 0;font-size:clamp(13.5px,calc(var(--u)*1.35),16px);line-height:1.45;color:var(--mute)}
+.help{margin-top:clamp(8px,calc(var(--u)*1.4),16px);padding-top:clamp(10px,calc(var(--u)*1.6),18px);border-top:1px solid var(--line);font-size:clamp(13.5px,calc(var(--u)*1.35),16px);line-height:1.45;color:var(--mute)}
+.help strong{color:var(--sun2);font-weight:500}
+.flyer{position:absolute;right:clamp(14px,calc(var(--u)*2.4),30px);top:clamp(12px,calc(var(--u)*2),24px);width:clamp(34px,calc(var(--u)*4.2),52px);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px)}}
 .wing{transform-box:fill-box}
 .wing.up{transform-origin:0% 100%;animation:flapUp 1.6s ease-in-out infinite}
 .wing.dn{transform-origin:0% 0%;animation:flapDn 1.6s ease-in-out infinite}
 @keyframes flapUp{50%{transform:scaleY(.7) skewX(-6deg)}}
 @keyframes flapDn{50%{transform:scaleY(.7) skewX(6deg)}}
-.word{font-family:var(--mark);font-weight:700;font-size:clamp(46px,calc(var(--u)*10),124px);letter-spacing:-.045em;line-height:1;display:flex;align-items:baseline;color:var(--cream)}
-.word i{font-style:normal;display:inline-block;animation:zrise 7s cubic-bezier(.16,1,.3,1) infinite both}
-.word b{display:inline-block;width:.36em;height:.36em;border-radius:50%;background:var(--coral);margin-left:.05em;animation:zdot 7s cubic-bezier(.16,1,.3,1) infinite both}
-.word i:nth-child(1){animation-delay:0s}.word i:nth-child(2){animation-delay:.07s}.word i:nth-child(3){animation-delay:.14s}.word i:nth-child(4){animation-delay:.21s}.word i:nth-child(5){animation-delay:.28s}
-.word b{animation-delay:.5s}
-@keyframes zrise{0%{transform:translateY(.35em);opacity:0}9%{transform:none;opacity:1}86%{transform:none;opacity:1}96%,100%{transform:translateY(-.15em);opacity:0}}
-@keyframes zdot{0%{transform:translateY(-1.4em);opacity:0}6%{opacity:1}11%{transform:translateY(.08em)}14%{transform:translateY(-.06em)}17%{transform:none}84%{transform:none;opacity:1}94%,100%{transform:scale(.2);opacity:0}}
 
-.soon{margin-top:clamp(14px,3.6vh,36px);display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;
-  border:1.5px solid color-mix(in srgb,var(--sun) 70%,transparent);color:var(--sun2);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
-.soon span{width:8px;height:8px;border-radius:50%;background:var(--sun);animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.6);opacity:.4}}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(26px,calc(var(--u)*4.4),54px);line-height:1.1;margin:clamp(10px,2.2vh,22px) 0 0;max-width:20ch;text-wrap:balance;letter-spacing:-.01em}
-h1 em{color:var(--sun2)}
-.lead{margin:clamp(8px,1.8vh,18px) 0 0;max-width:54ch;font-size:clamp(15px,calc(var(--u)*1.7),19px);line-height:1.5;color:var(--mute);text-wrap:pretty}
-.contact{margin-top:clamp(14px,3vh,30px);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
-.mail{display:inline-flex;align-items:center;gap:10px;padding:clamp(11px,1.6vh,14px) 22px;border-radius:999px;background:var(--sun);color:#2A1B3D;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s cubic-bezier(.16,1,.3,1),background .2s}
-.mail:hover{background:var(--sun2)}
-.mail:active{transform:scale(.98)}
-.copy{padding:clamp(11px,1.6vh,14px) 18px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--cream) 40%,transparent);background:transparent;color:var(--cream);font:500 15px var(--body);cursor:pointer}
-.copy:hover{background:color-mix(in srgb,var(--cream) 10%,transparent)}
-:focus-visible{outline:3px solid var(--sun2);outline-offset:3px}
+footer{position:relative;z-index:2;max-width:1280px;width:100%;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:clamp(10px,calc(var(--u)*1.6),18px) clamp(0px,2vw,24px) clamp(12px,calc(var(--u)*1.8),20px);font-size:13px;color:color-mix(in srgb,var(--cream) 78%,transparent)}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
 
-/* horizon */
-.horizon{position:relative;z-index:1;flex:none;height:clamp(110px,22vh,240px)}
-.horizon svg{position:absolute;inset:0;width:100%;height:100%}
-.sunDisc{animation:rise 3s cubic-bezier(.16,1,.3,1) both}
-@keyframes rise{from{transform:translateY(90px)}to{transform:none}}
-.traveller{offset-path:path("M 60 250 C 330 120 760 90 1140 40");offset-rotate:0deg;animation:travel 14s cubic-bezier(.45,.05,.35,1) infinite}
-@keyframes travel{0%{offset-distance:0%;opacity:0}6%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
-footer{position:relative;z-index:2;text-align:center;font-size:14px;color:#2A1B3D;font-weight:500;position:absolute;left:0;right:0;bottom:0;
-  padding-block:0 calc(12px + env(safe-area-inset-bottom,0px));padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.traveller{offset-distance:55%}}
+/* tablet / phone: one column, route steps compact, everything still on one screen */
+@media (max-width:860px){
+  .page{--u:min(1.6vw,1.25vh)}
+  main{grid-template-columns:1fr;align-content:center;gap:clamp(14px,2.4vh,24px)}
+  h1{max-width:18ch}
+  .facts{display:none}
+  .route ol::before{display:none}
+}
+@media (max-width:560px){
+  .hlink{display:none}
+  .who{font-size:13px}
+  h1{font-size:clamp(26px,7.4vw,34px)}
+  .lead{font-size:14.5px;margin-top:8px}
+  .actions{margin-top:12px}
+  .actions .note{display:none}
+  .route{padding:14px 14px 10px;border-radius:16px}
+  .route h2{margin-bottom:4px}
+  .route li{grid-template-columns:26px 1fr;gap:10px;padding:5px 0}
+  .stop{width:26px;font-size:12px}
+  .route h3{font-size:15px}
+  .route li p,.route h2 .sub{display:none}
+  .help{font-size:13px;margin-top:4px;padding-top:8px}
+  .flyer{width:30px;top:10px;right:12px}
+  footer{font-size:12px;justify-content:center}
+  footer .loc{display:none}
+}
+@media (max-height:620px) and (max-width:560px){.lead{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-
-<div class="scene">
+<div class="page">
   <div class="stars" aria-hidden="true" id="stars"></div>
-  <main class="content">
-    <div class="lockup" role="img" aria-label="Zusavo">
-      <svg class="mark" viewBox="0 0 256 256" aria-hidden="true">
+
+  <header>
+    <a class="logo" href="/" aria-label="Zusavo home">
+      <svg viewBox="0 0 256 256" aria-hidden="true">
+        <path d="M116,126 C96,92 114,40 168,20 C180,58 162,104 130,126 Z" fill="#FFF1DC"/>
+        <path d="M116,132 C100,170 124,220 172,240 C182,198 164,154 132,132 Z" fill="#FFF1DC"/>
+        <path d="M58,131 C92,119 150,116 184,124 C150,140 92,142 58,131 Z" fill="#FFF1DC"/>
+        <path d="M174,118 L210,104 L216,115 L180,133 Z" fill="#FFF1DC"/><circle cx="212" cy="109" r="8" fill="#FFF1DC"/>
+        <path d="M214,101 L252,110 L217,117 Z" fill="#E8483B"/><path d="M66,126 L12,142 L15,151 L68,136 Z" fill="#E8483B"/>
+      </svg>
+      <span aria-hidden="true">zusav<b></b></span>
+    </a>
+    <a class="hlink" href="mailto:admin@zusavo.com">admin@zusavo.com</a>
+  </header>
+
+  <main>
+    <section aria-labelledby="title">
+      <p class="who">For Indian students applying to master's programmes in Germany</p>
+      <h1 id="title">Apply on your own, with <em>every step</em> mapped out</h1>
+      <p class="lead">Zusavo is an education platform that shows you exactly how to apply to German universities, so you <strong>don't need an agency</strong>. Find programmes that fit your degree, check what each one asks for, and follow a clear plan to your offer letter.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:admin@zusavo.com?subject=Early%20access%20to%20Zusavo">Ask for early access</a>
+      </div>
+      <ul class="facts" aria-label="Our programme catalogue">
+        <li><b>8,574</b><span>master's programmes</span></li>
+        <li><b>454</b><span>German universities</span></li>
+        <li><b>3,100+</b><span>taught in English</span></li>
+      </ul>
+    </section>
+
+    <section class="route" aria-labelledby="how">
+      <svg class="flyer" viewBox="0 0 256 256" aria-hidden="true">
         <path class="wing up" d="M116,126 C96,92 114,40 168,20 C180,58 162,104 130,126 Z" fill="#FFF1DC"/>
         <path class="wing dn" d="M116,132 C100,170 124,220 172,240 C182,198 164,154 132,132 Z" fill="#FFF1DC"/>
         <path d="M58,131 C92,119 150,116 184,124 C150,140 92,142 58,131 Z" fill="#FFF1DC"/>
-        <path d="M174,118 L210,104 L216,115 L180,133 Z" fill="#FFF1DC"/>
-        <circle cx="212" cy="109" r="8" fill="#FFF1DC"/>
-        <path d="M214,101 L252,110 L217,117 Z" fill="#E8483B"/>
-        <path d="M66,126 L12,142 L15,151 L68,136 Z" fill="#E8483B"/>
+        <path d="M174,118 L210,104 L216,115 L180,133 Z" fill="#FFF1DC"/><circle cx="212" cy="109" r="8" fill="#FFF1DC"/>
+        <path d="M214,101 L252,110 L217,117 Z" fill="#E8483B"/><path d="M66,126 L12,142 L15,151 L68,136 Z" fill="#E8483B"/>
       </svg>
-      <span class="word" aria-hidden="true"><i>z</i><i>u</i><i>s</i><i>a</i><i>v</i><b></b></span>
-    </div>
-
-    <p class="soon"><span aria-hidden="true"></span>Coming soon</p>
-    <h1>Your master's in Germany starts with a <em>yes</em>.</h1>
-    <p class="lead">World-class universities, no tuition fees and a future you build yourself. Zusavo will guide you through every step, from choosing a programme to your first day on campus.</p>
-
-    <div class="contact">
-      <a class="mail" href="mailto:admin@zusavo.com">admin@zusavo.com</a>
-      <button class="copy" type="button" id="copy">Copy email</button>
-    </div>
+      <h2 id="how"><span>How it works</span><span class="sub"> · India to Germany in four stops</span></h2>
+      <ol>
+        <li><span class="stop">1</span><div><h3>Find programmes that fit</h3><p>Search thousands of master's programmes at German universities and see how well each one matches your degree and grades.</p></div></li>
+        <li><span class="stop">2</span><div><h3>Check the requirements</h3><p>Language scores, minimum grades, APS, uni-assist and deadlines, in plain words for each programme.</p></div></li>
+        <li><span class="stop">3</span><div><h3>Prepare your documents</h3><p>A checklist for your CV, statement of purpose, transcripts and test results, with guides for each one.</p></div></li>
+        <li><span class="stop">4</span><div><h3>Apply and plan the move</h3><p>Submit your applications, then the blocked account, visa and housing, step by step.</p></div></li>
+      </ol>
+      <p class="help"><strong>Want a hand?</strong> Book help from an expert for any single step, only when you need it.</p>
+    </section>
   </main>
 
-  <div class="horizon" aria-hidden="true">
-    <svg viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax slice">
-      <g class="sunDisc"><circle cx="600" cy="420" r="260" fill="#F2A93B" opacity=".55"/><circle cx="600" cy="420" r="190" fill="#F7C46E"/></g>
-      <path d="M 60 250 C 330 120 760 90 1140 40" fill="none" stroke="#FFF1DC" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round" opacity=".55"/>
-      <circle cx="60" cy="250" r="6" fill="#FFF1DC"/><circle cx="1140" cy="40" r="6" fill="#E8483B"/>
-      <g class="traveller"><g transform="translate(-28 -28) scale(.22)">
-        <path class="wing up" d="M116,126 C96,92 114,40 168,20 C180,58 162,104 130,126 Z" fill="#FFF1DC"/>
-        <path class="wing dn" d="M116,132 C100,170 124,220 172,240 C182,198 164,154 132,132 Z" fill="#FFF1DC"/>
-        <path d="M58,131 C92,119 150,116 184,124 C150,140 92,142 58,131 Z" fill="#FFF1DC"/><path d="M174,118 L210,104 L216,115 L180,133 Z" fill="#FFF1DC"/><circle cx="212" cy="109" r="8" fill="#FFF1DC"/><path d="M214,101 L252,110 L217,117 Z" fill="#E8483B"/><path d="M66,126 L12,142 L15,151 L68,136 Z" fill="#E8483B"/>
-      </g></g>
-    </svg>
-  </div>
-  <footer>© 2026 Zusavo</footer>
+  <footer>
+    <span>© 2026 Zusavo · An education platform for students going to Germany</span>
+    <span class="loc"><a href="mailto:admin@zusavo.com">admin@zusavo.com</a></span>
+  </footer>
 </div>
-
 <script>
 (function(){
-  const s=document.getElementById("stars");
-  for(let i=0;i<46;i++){const e=document.createElement("i");e.style.left=(Math.random()*100)+"%";e.style.top=(Math.random()*100)+"%";e.style.animationDelay=(Math.random()*4)+"s";if(Math.random()<.2){e.style.width=e.style.height="3px"}s.appendChild(e)}
-  const b=document.getElementById("copy");
-  b.addEventListener("click",()=>{
-    const done=()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy email",1800)};
-    if(navigator.clipboard){navigator.clipboard.writeText("admin@zusavo.com").then(done).catch(()=>{b.textContent="admin@zusavo.com"})}else{b.textContent="admin@zusavo.com"}
-  });
+  var s=document.getElementById("stars");
+  for(var i=0;i<40;i++){var e=document.createElement("i");e.style.left=(Math.random()*100)+"%";e.style.top=(Math.random()*100)+"%";e.style.animationDelay=(Math.random()*4)+"s";s.appendChild(e)}
 })();
 </script>
 </body>
